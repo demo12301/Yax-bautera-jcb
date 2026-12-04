@@ -7,7 +7,7 @@
   <meta name="description" content="Reliable JCB, excavator, and tractor trolley services on hourly, daily, and long-term contracts for road construction, earthmoving, and site clearing. Call or WhatsApp 9909727573." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -36,7 +36,7 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
       color: var(--black);
       background: var(--white);
       line-height: 1.6;
@@ -45,9 +45,24 @@
     }
 
     h1, h2, h3, .brand-title {
-      font-family: 'Barlow Condensed', system-ui, sans-serif;
+      font-family: 'Barlow Condensed', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
       letter-spacing: 0.4px;
-      line-height: 1.1;
+      line-height: 1.12;
+    }
+
+    /* Cleaner line-height & font weight for Hindi/Gujarati headings */
+    body.lang-hi h1, body.lang-hi h2, body.lang-hi h3, body.lang-hi .brand-title {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.25;
+      text-transform: none;
+    }
+
+    body.lang-gu h1, body.lang-gu h2, body.lang-gu h3, body.lang-gu .brand-title {
+      font-family: 'Noto Sans Gujarati', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.28;
+      text-transform: none;
     }
 
     img {
@@ -66,7 +81,7 @@
     }
 
     .hazard-strip {
-      height: 6px;
+      height: 5px;
       background: repeating-linear-gradient(
         -45deg,
         var(--yellow),
@@ -76,6 +91,70 @@
       );
     }
 
+    /* Top Language Bar */
+    .top-bar {
+      background: #0a0b0d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 0;
+      color: #d6dae1;
+      font-size: 0.84rem;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .lang-label {
+      color: #9ba1ad;
+      font-size: 0.78rem;
+      margin-right: 2px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e8ee;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .lang-btn.active {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Sticky Navbar */
     header {
       position: sticky;
       top: 0;
@@ -89,7 +168,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 13px 0;
       gap: 16px;
     }
 
@@ -115,7 +194,7 @@
 
     .brand-title {
       color: var(--white);
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
       text-transform: uppercase;
     }
@@ -126,18 +205,17 @@
 
     .brand-sub {
       display: block;
-      font-family: 'Inter', sans-serif;
+      font-family: inherit;
       font-size: 0.72rem;
       font-weight: 500;
       color: #b5bac4;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     nav a {
@@ -179,9 +257,10 @@
       cursor: pointer;
     }
 
+    /* Hero Section */
     .hero {
       position: relative;
-      min-height: 86vh;
+      min-height: 84vh;
       display: flex;
       align-items: center;
       background: var(--black);
@@ -209,8 +288,8 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 72px 0;
-      max-width: 720px;
+      padding: 68px 0;
+      max-width: 740px;
     }
 
     .hero-tag {
@@ -224,13 +303,12 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-size: clamp(2.2rem, 5.4vw, 4.1rem);
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 18px;
@@ -241,10 +319,10 @@
     }
 
     .hero p {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: #d6dae1;
       margin-bottom: 28px;
-      max-width: 600px;
+      max-width: 620px;
     }
 
     .btn-group {
@@ -262,9 +340,10 @@
       padding: 14px 24px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
       border: none;
+      font-family: inherit;
       transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
@@ -306,15 +385,15 @@
       gap: 18px;
       padding-top: 26px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .stat strong {
       display: block;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 2rem;
+      font-family: 'Barlow Condensed', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+      font-size: 1.85rem;
       color: var(--yellow);
-      line-height: 1;
+      line-height: 1.15;
     }
 
     .stat span {
@@ -323,12 +402,12 @@
     }
 
     section {
-      padding: 78px 0;
+      padding: 76px 0;
     }
 
     .section-head {
       text-align: center;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto 48px;
     }
 
@@ -336,14 +415,14 @@
       display: inline-block;
       color: var(--yellow-dark);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       margin-bottom: 8px;
     }
 
     .section-head h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 12px;
@@ -389,7 +468,7 @@
     }
 
     .about-text h2 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 16px;
@@ -482,10 +561,9 @@
       color: var(--yellow);
       font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
       padding: 5px 10px;
       border-radius: 6px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .service-body {
@@ -496,7 +574,7 @@
     }
 
     .service-body h3 {
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       text-transform: uppercase;
       margin-bottom: 8px;
     }
@@ -541,6 +619,8 @@
       border-radius: var(--radius);
       padding: 28px;
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
     .contract-card.featured {
@@ -550,18 +630,18 @@
 
     .contract-tag {
       display: inline-block;
+      width: fit-content;
       background: var(--yellow);
       color: var(--black);
       font-size: 0.75rem;
       font-weight: 800;
-      text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 6px;
       margin-bottom: 14px;
     }
 
     .contract-card h3 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
@@ -579,6 +659,7 @@
       gap: 8px;
       font-size: 0.9rem;
       color: #e5e8ee;
+      flex: 1;
     }
 
     .gallery-grid {
@@ -651,7 +732,7 @@
     }
 
     .contact-info h3 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
@@ -687,12 +768,11 @@
       display: block;
       color: #a9afb9;
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .info-item strong {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--white);
     }
 
@@ -705,7 +785,7 @@
     }
 
     .quote-form h3 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       text-transform: uppercase;
       margin-bottom: 6px;
     }
@@ -871,6 +951,14 @@
     }
 
     @media (max-width: 720px) {
+      .lang-label {
+        display: none;
+      }
+
+      .top-bar-inner {
+        justify-content: space-between;
+      }
+
       nav {
         position: absolute;
         top: 100%;
@@ -927,13 +1015,31 @@
 <body>
   <div class="hazard-strip"></div>
 
+  <!-- Top Utility Bar with Language Switcher -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <a href="tel:+919909727573" class="top-phone">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+        +91 99097 27573
+      </a>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <span class="lang-label">Language:</span>
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
   <header>
     <div class="container nav-wrap">
       <a href="#home" class="brand">
         <div class="brand-badge">72</div>
         <div>
-          <div class="brand-title">Yax Bautera <span>JCB</span></div>
-          <span class="brand-sub">JCB &amp; Tractor Contract Works</span>
+          <div class="brand-title" data-i18n-html="brandTitle">Yax Bautera <span>JCB</span></div>
+          <span class="brand-sub" data-i18n="brandSub">JCB &amp; Tractor Contract Works</span>
         </div>
       </a>
 
@@ -944,11 +1050,11 @@
       </button>
 
       <nav id="navMenu">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contracts">Contracts</a>
-        <a href="#gallery">Work Gallery</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#contracts" data-i18n="navContracts">Contracts</a>
+        <a href="#gallery" data-i18n="navGallery">Work Gallery</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
         <a href="tel:+919909727573" class="nav-cta">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
           9909727573
@@ -957,44 +1063,46 @@
     </div>
   </header>
 
+  <!-- Hero Section -->
   <section class="hero" id="home">
     <img src="photo_001_2x.jpg" alt="Yax Bautera JCB and Tractor Contract Works" class="hero-bg-img" />
     <div class="container hero-content">
-      <div class="hero-tag">Heavy Machinery &amp; Site Contracting</div>
-      <h1>Powering <span>Road Work</span>, Excavation &amp; Tractor Contracts</h1>
-      <p>
+      <div class="hero-tag" data-i18n="heroTag">Heavy Machinery &amp; Site Contracting</div>
+      <h1 data-i18n-html="heroTitle">Powering <span>Road Work</span>, Excavation &amp; Tractor Contracts</h1>
+      <p data-i18n="heroDesc">
         Yax Bautera JCB &amp; Tractor Works provides well-maintained JCB machines, tractors, and experienced operators for road construction, earthmoving, land leveling, and commercial or agricultural contracts.
       </p>
 
       <div class="btn-group">
         <a href="tel:+919909727573" class="btn btn-primary">
           <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-          Call: 9909727573
+          <span data-i18n="heroCall">Call: 9909727573</span>
         </a>
         <a href="https://wa.me/919909727573?text=Hello%20Yax%20Bautera%20JCB%2C%20I%20need%20JCB%2FTractor%20for%20contract%20work." target="_blank" rel="noopener" class="btn btn-wa">
           <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 004.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.4z"/></svg>
-          WhatsApp Now
+          <span data-i18n="heroWa">WhatsApp Now</span>
         </a>
-        <a href="#contact" class="btn btn-outline">Get Contract Quote</a>
+        <a href="#contact" class="btn btn-outline" data-i18n="heroQuote">Get Contract Quote</a>
       </div>
 
       <div class="hero-stats">
         <div class="stat">
-          <strong>24/7</strong>
-          <span>Site Availability</span>
+          <strong data-i18n="stat1Num">24/7</strong>
+          <span data-i18n="stat1Label">Site Availability</span>
         </div>
         <div class="stat">
-          <strong>100%</strong>
-          <span>Skilled Operators</span>
+          <strong data-i18n="stat2Num">100%</strong>
+          <span data-i18n="stat2Label">Skilled Operators</span>
         </div>
         <div class="stat">
-          <strong>Flexible</strong>
-          <span>Hourly &amp; Monthly Contracts</span>
+          <strong data-i18n="stat3Num">Flexible</strong>
+          <span data-i18n="stat3Label">Hourly &amp; Monthly Contracts</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- About Section -->
   <section id="about">
     <div class="container about-grid">
       <div class="about-photos">
@@ -1003,216 +1111,220 @@
       </div>
 
       <div class="about-text">
-        <span class="eyebrow">About Yax Bautera JCB</span>
-        <h2>Built for Heavy Work, Delivered on Time</h2>
-        <p>
+        <span class="eyebrow" data-i18n="aboutEyebrow">About Yax Bautera JCB</span>
+        <h2 data-i18n="aboutTitle">Built for Heavy Work, Delivered on Time</h2>
+        <p data-i18n="aboutP1">
           Whether you are managing a highway or village road project, clearing industrial plots, digging deep foundations, or moving soil and aggregates, dependable machinery makes all the difference.
         </p>
-        <p>
+        <p data-i18n-html="aboutP2">
           At <strong>Yax Bautera JCB &amp; Tractor Works</strong>, we supply ready-to-work JCB backhoe loaders and heavy-duty tractors with trolleys on short-term and long-term contracts — keeping your project moving without delays.
         </p>
 
         <ul class="check-list">
-          <li><span class="check-dot">✓</span> Road &amp; Highway Earthwork</li>
-          <li><span class="check-dot">✓</span> Experienced Machine Operators</li>
-          <li><span class="check-dot">✓</span> Well-Maintained Fleet</li>
-          <li><span class="check-dot">✓</span> Honest Contract Pricing</li>
-          <li><span class="check-dot">✓</span> Fast Site Dispatch</li>
-          <li><span class="check-dot">✓</span> Commercial &amp; Farm Projects</li>
+          <li><span class="check-dot">✓</span> <span data-i18n="chk1">Road &amp; Highway Earthwork</span></li>
+          <li><span class="check-dot">✓</span> <span data-i18n="chk2">Experienced Machine Operators</span></li>
+          <li><span class="check-dot">✓</span> <span data-i18n="chk3">Well-Maintained Fleet</span></li>
+          <li><span class="check-dot">✓</span> <span data-i18n="chk4">Honest Contract Pricing</span></li>
+          <li><span class="check-dot">✓</span> <span data-i18n="chk5">Fast Site Dispatch</span></li>
+          <li><span class="check-dot">✓</span> <span data-i18n="chk6">Commercial &amp; Farm Projects</span></li>
         </ul>
 
-        <a href="#contact" class="btn btn-primary">Book Machinery for Your Site</a>
+        <a href="#contact" class="btn btn-primary" data-i18n="aboutBtn">Book Machinery for Your Site</a>
       </div>
     </div>
   </section>
 
+  <!-- Services Section -->
   <section class="services-bg" id="services">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Our Services</span>
-        <h2>JCB &amp; Tractor Contract Solutions</h2>
-        <p>From heavy road preparation to farm leveling and material haulage, we handle every phase of earthmoving work.</p>
+        <span class="eyebrow" data-i18n="servEyebrow">Our Services</span>
+        <h2 data-i18n="servTitle">JCB &amp; Tractor Contract Solutions</h2>
+        <p data-i18n="servSub">From heavy road preparation to farm leveling and material haulage, we handle every phase of earthmoving work.</p>
       </div>
 
       <div class="services-grid">
         <article class="service-card">
           <div class="service-img-wrap">
             <img src="photo_004_2x.jpg" alt="Road Construction and Grading" class="lightbox-trigger" loading="lazy" />
-            <span class="service-badge">Road Work</span>
+            <span class="service-badge" data-i18n="s1Badge">Road Work</span>
           </div>
           <div class="service-body">
-            <h3>Road Construction &amp; Grading</h3>
-            <p>Sub-grade cutting, soil compaction prep, murrum spreading, and approach road building for private and government road contracts.</p>
-            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20want%20to%20enquire%20about%20Road%20Construction%20JCB%2FTractor%20contract." target="_blank" rel="noopener" class="service-link">Enquire on WhatsApp →</a>
+            <h3 data-i18n="s1Title">Road Construction &amp; Grading</h3>
+            <p data-i18n="s1Desc">Sub-grade cutting, soil compaction prep, murrum spreading, and approach road building for private and government road contracts.</p>
+            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20want%20to%20enquire%20about%20Road%20Construction%20JCB%2FTractor%20contract." target="_blank" rel="noopener" class="service-link" data-i18n="servEnquire">Enquire on WhatsApp →</a>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-img-wrap">
             <img src="photo_005_2x.jpg" alt="Excavation and Foundation Digging" class="lightbox-trigger" loading="lazy" />
-            <span class="service-badge">Excavation</span>
+            <span class="service-badge" data-i18n="s2Badge">Excavation</span>
           </div>
           <div class="service-body">
-            <h3>Excavation &amp; Foundation Digging</h3>
-            <p>Accurate trenching and deep footing excavation for buildings, boundary walls, industrial sheds, and water tanks.</p>
-            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20JCB%20for%20Excavation%20and%20Foundation%20work." target="_blank" rel="noopener" class="service-link">Enquire on WhatsApp →</a>
+            <h3 data-i18n="s2Title">Excavation &amp; Foundation Digging</h3>
+            <p data-i18n="s2Desc">Accurate trenching and deep footing excavation for buildings, boundary walls, industrial sheds, and water tanks.</p>
+            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20JCB%20for%20Excavation%20and%20Foundation%20work." target="_blank" rel="noopener" class="service-link" data-i18n="servEnquire">Enquire on WhatsApp →</a>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-img-wrap">
             <img src="photo_006_2x.jpg" alt="Tractor Trolley Material Transport" class="lightbox-trigger" loading="lazy" />
-            <span class="service-badge">Tractor Work</span>
+            <span class="service-badge" data-i18n="s3Badge">Tractor Work</span>
           </div>
           <div class="service-body">
-            <h3>Tractor Trolley &amp; Material Shifting</h3>
-            <p>Fast loading and shifting of soil, sand, kapchi, stones, bricks, and construction debris across job sites.</p>
-            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20Tractor%20Trolley%20for%20material%20shifting." target="_blank" rel="noopener" class="service-link">Enquire on WhatsApp →</a>
+            <h3 data-i18n="s3Title">Tractor Trolley &amp; Material Shifting</h3>
+            <p data-i18n="s3Desc">Fast loading and shifting of soil, sand, kapchi, stones, bricks, and construction debris across job sites.</p>
+            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20Tractor%20Trolley%20for%20material%20shifting." target="_blank" rel="noopener" class="service-link" data-i18n="servEnquire">Enquire on WhatsApp →</a>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-img-wrap">
             <img src="photo_007_2x.jpg" alt="Land Leveling and Site Clearing" class="lightbox-trigger" loading="lazy" />
-            <span class="service-badge">Site Prep</span>
+            <span class="service-badge" data-i18n="s4Badge">Site Prep</span>
           </div>
           <div class="service-body">
-            <h3>Land Leveling &amp; Plot Clearing</h3>
-            <p>Complete clearing of bushes, rubble, and uneven ground to prepare residential plots, factory land, and solar sites.</p>
-            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20JCB%2FTractor%20for%20Land%20Leveling%20%26%20Plot%20Clearing." target="_blank" rel="noopener" class="service-link">Enquire on WhatsApp →</a>
+            <h3 data-i18n="s4Title">Land Leveling &amp; Plot Clearing</h3>
+            <p data-i18n="s4Desc">Complete clearing of bushes, rubble, and uneven ground to prepare residential plots, factory land, and solar sites.</p>
+            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20JCB%2FTractor%20for%20Land%20Leveling%20%26%20Plot%20Clearing." target="_blank" rel="noopener" class="service-link" data-i18n="servEnquire">Enquire on WhatsApp →</a>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-img-wrap">
             <img src="photo_008_2x.jpg" alt="Pipeline and Drainage Trenching" class="lightbox-trigger" loading="lazy" />
-            <span class="service-badge">Utility Work</span>
+            <span class="service-badge" data-i18n="s5Badge">Utility Work</span>
           </div>
           <div class="service-body">
-            <h3>Pipeline &amp; Drainage Trenching</h3>
-            <p>Clean, steady trench cutting and backfilling for water pipelines, drainage lines, underground cables, and culverts.</p>
-            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20want%20to%20enquire%20about%20Pipeline%20and%20Drainage%20trenching." target="_blank" rel="noopener" class="service-link">Enquire on WhatsApp →</a>
+            <h3 data-i18n="s5Title">Pipeline &amp; Drainage Trenching</h3>
+            <p data-i18n="s5Desc">Clean, steady trench cutting and backfilling for water pipelines, drainage lines, underground cables, and culverts.</p>
+            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20want%20to%20enquire%20about%20Pipeline%20and%20Drainage%20trenching." target="_blank" rel="noopener" class="service-link" data-i18n="servEnquire">Enquire on WhatsApp →</a>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-img-wrap">
             <img src="photo_009_2x.jpg" alt="Agricultural and Farm Contracting" class="lightbox-trigger" loading="lazy" />
-            <span class="service-badge">Agri Contracts</span>
+            <span class="service-badge" data-i18n="s6Badge">Agri Contracts</span>
           </div>
           <div class="service-body">
-            <h3>Farm Bunding &amp; Agri Contracts</h3>
-            <p>Field leveling, farm pond digging, boundary bunding, and heavy tractor work tailored for agricultural land.</p>
-            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20JCB%2FTractor%20for%20Agricultural%20or%20Farm%20work." target="_blank" rel="noopener" class="service-link">Enquire on WhatsApp →</a>
+            <h3 data-i18n="s6Title">Farm Bunding &amp; Agri Contracts</h3>
+            <p data-i18n="s6Desc">Field leveling, farm pond digging, boundary bunding, and heavy tractor work tailored for agricultural land.</p>
+            <a href="https://wa.me/919909727573?text=Hi%2C%20I%20need%20JCB%2FTractor%20for%20Agricultural%20or%20Farm%20work." target="_blank" rel="noopener" class="service-link" data-i18n="servEnquire">Enquire on WhatsApp →</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- Contract Models Section -->
   <section class="contracts-section" id="contracts">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Contract Options</span>
-        <h2>Flexible Hiring Plans for Every Project</h2>
-        <p>Choose the contract structure that suits your timeline and workload — with or without fuel options available on discussion.</p>
+        <span class="eyebrow" data-i18n="conEyebrow">Contract Options</span>
+        <h2 data-i18n="conTitle">Flexible Hiring Plans for Every Project</h2>
+        <p data-i18n="conSub">Choose the contract structure that suits your timeline and workload — with or without fuel options available on discussion.</p>
       </div>
 
       <div class="contracts-grid">
         <div class="contract-card">
-          <span class="contract-tag">Short-Term</span>
-          <h3>Hourly &amp; Daily Shift</h3>
-          <p>Ideal for plot clearing, septic or foundation digging, material loading, and quick site tasks.</p>
+          <span class="contract-tag" data-i18n="c1Tag">Short-Term</span>
+          <h3 data-i18n="c1Title">Hourly &amp; Daily Shift</h3>
+          <p data-i18n="c1Desc">Ideal for plot clearing, septic or foundation digging, material loading, and quick site tasks.</p>
           <ul>
-            <li>• Fast dispatch to your location</li>
-            <li>• Skilled operator included</li>
-            <li>• Transparent hourly/daily billing</li>
+            <li data-i18n="c1b1">• Fast dispatch to your location</li>
+            <li data-i18n="c1b2">• Skilled operator included</li>
+            <li data-i18n="c1b3">• Transparent hourly/daily billing</li>
           </ul>
-          <a href="tel:+919909727573" class="btn btn-outline" style="width: 100%;">Call for Rates</a>
+          <a href="tel:+919909727573" class="btn btn-outline" style="width: 100%;" data-i18n="c1Btn">Call for Rates</a>
         </div>
 
         <div class="contract-card featured">
-          <span class="contract-tag">Most Popular</span>
-          <h3>Monthly Site Contract</h3>
-          <p>Best for road contractors, builders, industrial plants, and infrastructure companies needing steady machinery.</p>
+          <span class="contract-tag" data-i18n="c2Tag">Most Popular</span>
+          <h3 data-i18n="c2Title">Monthly Site Contract</h3>
+          <p data-i18n="c2Desc">Best for road contractors, builders, industrial plants, and infrastructure companies needing steady machinery.</p>
           <ul>
-            <li>• Dedicated JCB &amp; Tractor units</li>
-            <li>• Priority maintenance &amp; backup</li>
-            <li>• Competitive long-term rates</li>
+            <li data-i18n="c2b1">• Dedicated JCB &amp; Tractor units</li>
+            <li data-i18n="c2b2">• Priority maintenance &amp; backup</li>
+            <li data-i18n="c2b3">• Competitive long-term rates</li>
           </ul>
-          <a href="#contact" class="btn btn-primary" style="width: 100%;">Request Contract Quote</a>
+          <a href="#contact" class="btn btn-primary" style="width: 100%;" data-i18n="c2Btn">Request Contract Quote</a>
         </div>
 
         <div class="contract-card">
-          <span class="contract-tag">Turnkey</span>
-          <h3>Full Project Work</h3>
-          <p>Have a complete road stretch, pond excavation, or bulk soil shifting job? We take full project contracts too.</p>
+          <span class="contract-tag" data-i18n="c3Tag">Turnkey</span>
+          <h3 data-i18n="c3Title">Full Project Work</h3>
+          <p data-i18n="c3Desc">Have a complete road stretch, pond excavation, or bulk soil shifting job? We take full project contracts too.</p>
           <ul>
-            <li>• End-to-end site execution</li>
-            <li>• Combined JCB + Tractor fleet</li>
-            <li>• On-time completion focus</li>
+            <li data-i18n="c3b1">• End-to-end site execution</li>
+            <li data-i18n="c3b2">• Combined JCB + Tractor fleet</li>
+            <li data-i18n="c3b3">• On-time completion focus</li>
           </ul>
-          <a href="https://wa.me/919909727573?text=Hello%20Yax%20Bautera%20JCB%2C%20I%20want%20to%20discuss%20a%20Full%20Project%20Contract." target="_blank" rel="noopener" class="btn btn-wa" style="width: 100%;">Discuss on WhatsApp</a>
+          <a href="https://wa.me/919909727573?text=Hello%20Yax%20Bautera%20JCB%2C%20I%20want%20to%20discuss%20a%20Full%20Project%20Contract." target="_blank" rel="noopener" class="btn btn-wa" style="width: 100%;" data-i18n="c3Btn">Discuss on WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Gallery Section -->
   <section id="gallery">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Live Site Photos</span>
-        <h2>Our Fleet &amp; Work Gallery</h2>
-        <p>Real machines in action across road construction, excavation, and tractor haulage jobs. Tap any image to view full screen.</p>
+        <span class="eyebrow" data-i18n="galEyebrow">Live Site Photos</span>
+        <h2 data-i18n="galTitle">Our Fleet &amp; Work Gallery</h2>
+        <p data-i18n="galSub">Real machines in action across road construction, excavation, and tractor haulage jobs. Tap any image to view full screen.</p>
       </div>
 
       <div class="gallery-grid">
         <div class="gallery-item wide">
           <img src="photo_010_2x.jpg" alt="Yax Bautera JCB site work 10" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
         <div class="gallery-item">
           <img src="photo_011_2x.jpg" alt="Yax Bautera JCB site work 11" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
         <div class="gallery-item">
           <img src="photo_012_2x.jpg" alt="Yax Bautera JCB site work 12" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
         <div class="gallery-item">
           <img src="photo_013_2x.jpg" alt="Yax Bautera JCB site work 13" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
         <div class="gallery-item">
           <img src="photo_014_2x.jpg" alt="Yax Bautera JCB site work 14" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
         <div class="gallery-item">
           <img src="photo_015_2x.jpg" alt="Yax Bautera JCB site work 15" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
         <div class="gallery-item">
           <img src="photo_016_2x.jpg" alt="Yax Bautera JCB site work 16" class="lightbox-trigger" loading="lazy" />
-          <span class="gallery-zoom">View</span>
+          <span class="gallery-zoom" data-i18n="galView">View</span>
         </div>
       </div>
-      <p class="gallery-note">Tip: Clicking any image on the website opens the full 16-photo viewer.</p>
+      <p class="gallery-note" data-i18n="galNote">Tip: Clicking any image on the website opens the full 16-photo viewer.</p>
     </div>
   </section>
 
+  <!-- Contact Section -->
   <section class="contact-section" id="contact">
     <div class="container contact-grid">
       <div class="contact-info">
-        <span class="eyebrow" style="color: var(--yellow);">Direct Contact</span>
-        <h3>Book JCB or Tractor Today</h3>
-        <p>Need machines immediately or planning an upcoming road/earthwork contract? Call directly or drop your site details on WhatsApp.</p>
+        <span class="eyebrow" style="color: var(--yellow);" data-i18n="cntEyebrow">Direct Contact</span>
+        <h3 data-i18n="cntTitle">Book JCB or Tractor Today</h3>
+        <p data-i18n="cntSub">Need machines immediately or planning an upcoming road/earthwork contract? Call directly or drop your site details on WhatsApp.</p>
 
         <a href="tel:+919909727573" class="info-item">
           <div class="info-icon">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
           </div>
           <div>
-            <small>Call Anytime</small>
+            <small data-i18n="cntCallLabel">Call Anytime</small>
             <strong>+91 99097 27573</strong>
           </div>
         </a>
@@ -1222,7 +1334,7 @@
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 004.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2z"/></svg>
           </div>
           <div>
-            <small>WhatsApp Booking</small>
+            <small data-i18n="cntWaLabel">WhatsApp Booking</small>
             <strong>+91 99097 27573</strong>
           </div>
         </a>
@@ -1232,83 +1344,90 @@
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/></svg>
           </div>
           <div>
-            <small>Service Area</small>
-            <strong>Kutch &amp; Nearby Project Sites, Gujarat</strong>
+            <small data-i18n="cntAreaLabel">Service Area</small>
+            <strong data-i18n="cntAreaVal">Kutch &amp; Nearby Project Sites, Gujarat</strong>
           </div>
         </div>
       </div>
 
       <form class="quote-form" id="waForm">
-        <h3>Quick WhatsApp Enquiry</h3>
-        <p>Fill out your requirement and send it directly to our WhatsApp for a fast quote.</p>
+        <h3 data-i18n="formTitle">Quick WhatsApp Enquiry</h3>
+        <p data-i18n="formSub">Fill out your requirement and send it directly to our WhatsApp for a fast quote.</p>
 
         <div class="form-row">
           <div class="field">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name" required />
+            <label for="name" data-i18n="lblName">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" data-i18n-placeholder="phName" required />
           </div>
           <div class="field">
-            <label for="phone">Mobile Number</label>
-            <input type="tel" id="phone" placeholder="10-digit mobile number" required />
+            <label for="phone" data-i18n="lblPhone">Mobile Number</label>
+            <input type="tel" id="phone" placeholder="10-digit mobile number" data-i18n-placeholder="phPhone" required />
           </div>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label for="machine">Machinery Needed</label>
+            <label for="machine" data-i18n="lblMachine">Machinery Needed</label>
             <select id="machine">
-              <option value="JCB Machine">JCB Machine</option>
-              <option value="Tractor with Trolley">Tractor with Trolley</option>
-              <option value="Both JCB & Tractor">Both JCB &amp; Tractor</option>
+              <option value="JCB Machine" data-i18n="optM1">JCB Machine</option>
+              <option value="Tractor with Trolley" data-i18n="optM2">Tractor with Trolley</option>
+              <option value="Both JCB & Tractor" data-i18n="optM3">Both JCB &amp; Tractor</option>
             </select>
           </div>
           <div class="field">
-            <label for="contractType">Contract Type</label>
+            <label for="contractType" data-i18n="lblContract">Contract Type</label>
             <select id="contractType">
-              <option value="Road Construction Contract">Road Construction Contract</option>
-              <option value="Monthly Site Contract">Monthly Site Contract</option>
-              <option value="Hourly / Daily Work">Hourly / Daily Work</option>
-              <option value="Land Leveling / Excavation">Land Leveling / Excavation</option>
-              <option value="Farm / Agricultural Work">Farm / Agricultural Work</option>
+              <option value="Road Construction Contract" data-i18n="optC1">Road Construction Contract</option>
+              <option value="Monthly Site Contract" data-i18n="optC2">Monthly Site Contract</option>
+              <option value="Hourly / Daily Work" data-i18n="optC3">Hourly / Daily Work</option>
+              <option value="Land Leveling / Excavation" data-i18n="optC4">Land Leveling / Excavation</option>
+              <option value="Farm / Agricultural Work" data-i18n="optC5">Farm / Agricultural Work</option>
             </select>
           </div>
         </div>
 
         <div class="field">
-          <label for="location">Site Location</label>
-          <input type="text" id="location" placeholder="Village / City / Highway site name" required />
+          <label for="location" data-i18n="lblLocation">Site Location</label>
+          <input type="text" id="location" placeholder="Village / City / Highway site name" data-i18n-placeholder="phLocation" required />
         </div>
 
         <div class="field">
-          <label for="details">Work Details (Optional)</label>
-          <textarea id="details" rows="3" placeholder="Mention duration, number of machines, or start date..."></textarea>
+          <label for="details" data-i18n="lblDetails">Work Details (Optional)</label>
+          <textarea id="details" rows="3" placeholder="Mention duration, number of machines, or start date..." data-i18n-placeholder="phDetails"></textarea>
         </div>
 
-        <button type="submit" class="btn btn-wa" style="width: 100%;">
+        <button type="submit" class="btn btn-wa" style="width: 100%;" data-i18n="formSubmit">
           Send Enquiry on WhatsApp
         </button>
       </form>
     </div>
   </section>
 
+  <!-- Footer -->
   <footer>
     <div class="container">
-      <p><strong>Yax Bautera JCB &amp; Tractor Works</strong> — Road, Earthmoving &amp; Heavy Machinery Contracts</p>
-      <p style="margin-top: 6px;">Call / WhatsApp: <a href="tel:+919909727573" style="color: #fff; font-weight: 600;">+91 99097 27573</a> &nbsp;|&nbsp; © <span id="year"></span> All Rights Reserved.</p>
+      <p data-i18n-html="footerTitle"><strong>Yax Bautera JCB &amp; Tractor Works</strong> — Road, Earthmoving &amp; Heavy Machinery Contracts</p>
+      <p style="margin-top: 6px;">
+        <span data-i18n="footerCall">Call / WhatsApp:</span>
+        <a href="tel:+919909727573" style="color: #fff; font-weight: 600;">+91 99097 27573</a> &nbsp;|&nbsp; © <span id="year"></span>
+        <span data-i18n="footerCopy">All Rights Reserved.</span>
+      </p>
     </div>
   </footer>
 
+  <!-- Mobile Sticky Bottom CTA Bar -->
   <div class="mobile-bar">
     <a href="tel:+919909727573" class="call-link">
       <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-      Call Now
+      <span data-i18n="mobCall">Call Now</span>
     </a>
     <a href="https://wa.me/919909727573?text=Hello%20Yax%20Bautera%20JCB%2C%20I%20need%20JCB%2FTractor%20for%20work." target="_blank" rel="noopener" class="wa-link">
       <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 004.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2z"/></svg>
-      WhatsApp
+      <span data-i18n="mobWa">WhatsApp</span>
     </a>
   </div>
 
+  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox">
     <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
     <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
@@ -1320,6 +1439,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Mobile Menu Toggle
     const menuBtn = document.getElementById('menuBtn');
     const navMenu = document.getElementById('navMenu');
     menuBtn.addEventListener('click', () => navMenu.classList.toggle('active'));
@@ -1327,6 +1447,401 @@
       link.addEventListener('click', () => navMenu.classList.remove('active'));
     });
 
+    // Multi-Language Translations (English, Hindi, Gujarati)
+    const translations = {
+      en: {
+        brandTitle: 'Yax Bautera <span>JCB</span>',
+        brandSub: 'JCB & Tractor Contract Works',
+        navAbout: 'About',
+        navServices: 'Services',
+        navContracts: 'Contracts',
+        navGallery: 'Work Gallery',
+        navContact: 'Contact',
+        heroTag: 'Heavy Machinery & Site Contracting',
+        heroTitle: 'Powering <span>Road Work</span>, Excavation &amp; Tractor Contracts',
+        heroDesc: 'Yax Bautera JCB & Tractor Works provides well-maintained JCB machines, tractors, and experienced operators for road construction, earthmoving, land leveling, and commercial or agricultural contracts.',
+        heroCall: 'Call: 9909727573',
+        heroWa: 'WhatsApp Now',
+        heroQuote: 'Get Contract Quote',
+        stat1Num: '24/7',
+        stat1Label: 'Site Availability',
+        stat2Num: '100%',
+        stat2Label: 'Skilled Operators',
+        stat3Num: 'Flexible',
+        stat3Label: 'Hourly & Monthly Contracts',
+        aboutEyebrow: 'About Yax Bautera JCB',
+        aboutTitle: 'Built for Heavy Work, Delivered on Time',
+        aboutP1: 'Whether you are managing a highway or village road project, clearing industrial plots, digging deep foundations, or moving soil and aggregates, dependable machinery makes all the difference.',
+        aboutP2: 'At <strong>Yax Bautera JCB &amp; Tractor Works</strong>, we supply ready-to-work JCB backhoe loaders and heavy-duty tractors with trolleys on short-term and long-term contracts — keeping your project moving without delays.',
+        chk1: 'Road & Highway Earthwork',
+        chk2: 'Experienced Machine Operators',
+        chk3: 'Well-Maintained Fleet',
+        chk4: 'Honest Contract Pricing',
+        chk5: 'Fast Site Dispatch',
+        chk6: 'Commercial & Farm Projects',
+        aboutBtn: 'Book Machinery for Your Site',
+        servEyebrow: 'Our Services',
+        servTitle: 'JCB & Tractor Contract Solutions',
+        servSub: 'From heavy road preparation to farm leveling and material haulage, we handle every phase of earthmoving work.',
+        s1Badge: 'Road Work',
+        s1Title: 'Road Construction & Grading',
+        s1Desc: 'Sub-grade cutting, soil compaction prep, murrum spreading, and approach road building for private and government road contracts.',
+        s2Badge: 'Excavation',
+        s2Title: 'Excavation & Foundation Digging',
+        s2Desc: 'Accurate trenching and deep footing excavation for buildings, boundary walls, industrial sheds, and water tanks.',
+        s3Badge: 'Tractor Work',
+        s3Title: 'Tractor Trolley & Material Shifting',
+        s3Desc: 'Fast loading and shifting of soil, sand, kapchi, stones, bricks, and construction debris across job sites.',
+        s4Badge: 'Site Prep',
+        s4Title: 'Land Leveling & Plot Clearing',
+        s4Desc: 'Complete clearing of bushes, rubble, and uneven ground to prepare residential plots, factory land, and solar sites.',
+        s5Badge: 'Utility Work',
+        s5Title: 'Pipeline & Drainage Trenching',
+        s5Desc: 'Clean, steady trench cutting and backfilling for water pipelines, drainage lines, underground cables, and culverts.',
+        s6Badge: 'Agri Contracts',
+        s6Title: 'Farm Bunding & Agri Contracts',
+        s6Desc: 'Field leveling, farm pond digging, boundary bunding, and heavy tractor work tailored for agricultural land.',
+        servEnquire: 'Enquire on WhatsApp →',
+        conEyebrow: 'Contract Options',
+        conTitle: 'Flexible Hiring Plans for Every Project',
+        conSub: 'Choose the contract structure that suits your timeline and workload — with or without fuel options available on discussion.',
+        c1Tag: 'Short-Term',
+        c1Title: 'Hourly & Daily Shift',
+        c1Desc: 'Ideal for plot clearing, septic or foundation digging, material loading, and quick site tasks.',
+        c1b1: '• Fast dispatch to your location',
+        c1b2: '• Skilled operator included',
+        c1b3: '• Transparent hourly/daily billing',
+        c1Btn: 'Call for Rates',
+        c2Tag: 'Most Popular',
+        c2Title: 'Monthly Site Contract',
+        c2Desc: 'Best for road contractors, builders, industrial plants, and infrastructure companies needing steady machinery.',
+        c2b1: '• Dedicated JCB & Tractor units',
+        c2b2: '• Priority maintenance & backup',
+        c2b3: '• Competitive long-term rates',
+        c2Btn: 'Request Contract Quote',
+        c3Tag: 'Turnkey',
+        c3Title: 'Full Project Work',
+        c3Desc: 'Have a complete road stretch, pond excavation, or bulk soil shifting job? We take full project contracts too.',
+        c3b1: '• End-to-end site execution',
+        c3b2: '• Combined JCB + Tractor fleet',
+        c3b3: '• On-time completion focus',
+        c3Btn: 'Discuss on WhatsApp',
+        galEyebrow: 'Live Site Photos',
+        galTitle: 'Our Fleet & Work Gallery',
+        galSub: 'Real machines in action across road construction, excavation, and tractor haulage jobs. Tap any image to view full screen.',
+        galView: 'View',
+        galNote: 'Tip: Clicking any image on the website opens the full 16-photo viewer.',
+        cntEyebrow: 'Direct Contact',
+        cntTitle: 'Book JCB or Tractor Today',
+        cntSub: 'Need machines immediately or planning an upcoming road/earthwork contract? Call directly or drop your site details on WhatsApp.',
+        cntCallLabel: 'Call Anytime',
+        cntWaLabel: 'WhatsApp Booking',
+        cntAreaLabel: 'Service Area',
+        cntAreaVal: 'Kutch & Nearby Project Sites, Gujarat',
+        formTitle: 'Quick WhatsApp Enquiry',
+        formSub: 'Fill out your requirement and send it directly to our WhatsApp for a fast quote.',
+        lblName: 'Your Name',
+        lblPhone: 'Mobile Number',
+        lblMachine: 'Machinery Needed',
+        lblContract: 'Contract Type',
+        lblLocation: 'Site Location',
+        lblDetails: 'Work Details (Optional)',
+        phName: 'Enter your name',
+        phPhone: '10-digit mobile number',
+        phLocation: 'Village / City / Highway site name',
+        phDetails: 'Mention duration, number of machines, or start date...',
+        optM1: 'JCB Machine',
+        optM2: 'Tractor with Trolley',
+        optM3: 'Both JCB & Tractor',
+        optC1: 'Road Construction Contract',
+        optC2: 'Monthly Site Contract',
+        optC3: 'Hourly / Daily Work',
+        optC4: 'Land Leveling / Excavation',
+        optC5: 'Farm / Agricultural Work',
+        formSubmit: 'Send Enquiry on WhatsApp',
+        footerTitle: '<strong>Yax Bautera JCB &amp; Tractor Works</strong> — Road, Earthmoving &amp; Heavy Machinery Contracts',
+        footerCall: 'Call / WhatsApp:',
+        footerCopy: 'All Rights Reserved.',
+        mobCall: 'Call Now',
+        mobWa: 'WhatsApp'
+      },
+      hi: {
+        brandTitle: 'यक्ष बौतेरा <span>JCB</span>',
+        brandSub: 'JCB और ट्रैक्टर कॉन्ट्रैक्ट वर्क्स',
+        navAbout: 'हमारे बारे में',
+        navServices: 'सेवाएं',
+        navContracts: 'कॉन्ट्रैक्ट प्लान',
+        navGallery: 'फोटो गैलरी',
+        navContact: 'संपर्क करें',
+        heroTag: 'हेवी मशीनरी और साइट कॉन्ट्रैक्टिंग',
+        heroTitle: '<span>रोड वर्क</span>, खुदाई और ट्रैक्टर कॉन्ट्रैक्ट के लिए भरोसेमंद सेवा',
+        heroDesc: 'यक्ष बौतेरा JCB एंड ट्रैक्टर वर्क्स रोड निर्माण, मिट्टी भराई, जमीन लेवलिंग, कमर्शियल और खेती के कॉन्ट्रैक्ट के लिए बेहतरीन JCB मशीनें, ट्रैक्टर और अनुभवी ऑपरेटर उपलब्ध कराता है।',
+        heroCall: 'कॉल करें: 9909727573',
+        heroWa: 'व्हाट्सएप करें',
+        heroQuote: 'कॉन्ट्रैक्ट रेट पूछें',
+        stat1Num: '24/7',
+        stat1Label: 'साइट पर उपलब्धता',
+        stat2Num: '100%',
+        stat2Label: 'अनुभवी ऑपरेटर',
+        stat3Num: 'लचीले प्लान',
+        stat3Label: 'घंटे और मासिक कॉन्ट्रैक्ट',
+        aboutEyebrow: 'यक्ष बौतेरा JCB के बारे में',
+        aboutTitle: 'मजबूत मशीनरी, समय पर काम पूरा करने की गारंटी',
+        aboutP1: 'चाहे हाईवे या गांव का रोड प्रोजेक्ट हो, इंडस्ट्रियल प्लॉट की सफाई हो, गहरी नींव खोदनी हो या मिट्टी-मुरम की ढुलाई — सही मशीनरी से काम बिना रुके और जल्दी पूरा होता है।',
+        aboutP2: '<strong>यक्ष बौतेरा JCB एंड ट्रैक्टर वर्क्स</strong> में हम छोटे और लंबे कॉन्ट्रैक्ट पर अच्छी कंडीशन वाली JCB और ट्रैक्टर-ट्रॉली उपलब्ध कराते हैं, ताकि आपका प्रोजेक्ट कभी न रुके।',
+        chk1: 'रोड और हाईवे अर्थवर्क',
+        chk2: 'अनुभवी मशीन ऑपरेटर',
+        chk3: 'अच्छी कंडीशन वाली मशीनें',
+        chk4: 'उचित और साफ कॉन्ट्रैक्ट रेट',
+        chk5: 'साइट पर तुरंत डिलीवरी',
+        chk6: 'कमर्शियल और खेती का काम',
+        aboutBtn: 'अपनी साइट के लिए मशीन बुक करें',
+        servEyebrow: 'हमारी सेवाएं',
+        servTitle: 'JCB और ट्रैक्टर कॉन्ट्रैक्ट सेवाएं',
+        servSub: 'रोड निर्माण से लेकर खेत लेवलिंग और मटेरियल शिफ्टिंग तक, अर्थमूविंग का हर काम जिम्मेदारी से किया जाता है।',
+        s1Badge: 'रोड वर्क',
+        s1Title: 'रोड निर्माण और ग्रेडिंग',
+        s1Desc: 'प्राइवेट और सरकारी रोड कॉन्ट्रैक्ट के लिए कटिंग, मिट्टी और मुरम बिछाना, व एप्रोच रोड तैयार करने का काम।',
+        s2Badge: 'खुदाई',
+        s2Title: 'खुदाई और फाउंडेशन वर्क',
+        s2Desc: 'बिल्डिंग, बाउंड्री वॉल, इंडस्ट्रियल शेड और पानी की टंकी के लिए सटीक नींव और गहरी खुदाई।',
+        s3Badge: 'ट्रैक्टर वर्क',
+        s3Title: 'ट्रैक्टर ट्रॉली और मटेरियल ढुलाई',
+        s3Desc: 'मिट्टी, रेत, कंक्रीट (कपची), पत्थर, ईंट और साइट के मलबे की तेज़ लोडिंग और शिफ्टिंग।',
+        s4Badge: 'साइट सफाई',
+        s4Title: 'जमीन लेवलिंग और प्लॉट क्लीयरिंग',
+        s4Desc: 'रेजिडेंशियल प्लॉट, फैक्ट्री की जमीन और सोलर साइट से झाड़ियां व मलबा हटाकर जमीन समतल करना।',
+        s5Badge: 'पाइपलाइन',
+        s5Title: 'पाइपलाइन और ड्रेनेज खुदाई',
+        s5Desc: 'पानी की पाइपलाइन, ड्रेनेज लाइन, अंडरग्राउंड केबल और पुलिया के लिए साफ-सुथरी खुदाई और भराई।',
+        s6Badge: 'खेती वर्क',
+        s6Title: 'खेत की मेड़बंदी और कृषि काम',
+        s6Desc: 'खेत लेवलिंग, खेत तालाब की खुदाई, मेड़बंदी और खेती की जमीन के लिए भारी ट्रैक्टर काम।',
+        servEnquire: 'व्हाट्सएप पर पूछताछ करें →',
+        conEyebrow: 'कॉन्ट्रैक्ट विकल्प',
+        conTitle: 'हर प्रोजेक्ट के लिए आसान हायरिंग प्लान',
+        conSub: 'अपने काम और समय के अनुसार कॉन्ट्रैक्ट चुनें — डीजल के साथ या बिना डीजल के विकल्प बातचीत पर उपलब्ध हैं।',
+        c1Tag: 'शॉर्ट-टर्म',
+        c1Title: 'घंटे और रोज़ाना शिफ्ट',
+        c1Desc: 'प्लॉट सफाई, सेप्टिक टैंक या नींव खुदाई, मटेरियल लोडिंग और छोटे साइट कामों के लिए बेस्ट।',
+        c1b1: '• आपकी साइट पर तुरंत डिस्पैच',
+        c1b2: '• अनुभवी ऑपरेटर साथ में',
+        c1b3: '• साफ घंटे या दिन के हिसाब से बिल',
+        c1Btn: 'रेट के लिए कॉल करें',
+        c2Tag: 'सबसे लोकप्रिय',
+        c2Title: 'मासिक साइट कॉन्ट्रैक्ट',
+        c2Desc: 'रोड कॉन्ट्रैक्टर, बिल्डर, इंडस्ट्रियल प्लांट और बड़ी कंपनियों के लिए लगातार चलने वाली मशीनरी।',
+        c2b1: '• डेडिकेटेड JCB और ट्रैक्टर यूनिट',
+        c2b2: '• समय पर मेंटेनेंस और बैकअप सपोर्ट',
+        c2b3: '• लंबे कॉन्ट्रैक्ट के लिए बेहतरीन रेट',
+        c2Btn: 'कॉन्ट्रैक्ट कोट मांगें',
+        c3Tag: 'फुल प्रोजेक्ट',
+        c3Title: 'पूरा प्रोजेक्ट कॉन्ट्रैक्ट',
+        c3Desc: 'पूरी सड़क, तालाब की खुदाई या बड़ी मिट्टी भराई का काम? हम पूरा प्रोजेक्ट कॉन्ट्रैक्ट भी लेते हैं।',
+        c3b1: '• शुरू से अंत तक साइट का काम',
+        c3b2: '• JCB + ट्रैक्टर दोनों की पूरी टीम',
+        c3b3: '• समय पर काम पूरा करने पर फोकस',
+        c3Btn: 'व्हाट्सएप पर बात करें',
+        galEyebrow: 'लाइव साइट फोटो',
+        galTitle: 'हमारी मशीनें और काम की गैलरी',
+        galSub: 'रोड निर्माण, खुदाई और ट्रैक्टर ढुलाई के असली साइट फोटो। बड़ा देखने के लिए किसी भी फोटो पर टैप करें।',
+        galView: 'देखें',
+        galNote: 'टिप: वेबसाइट की किसी भी फोटो पर क्लिक करके सभी 16 फोटो फुल स्क्रीन में देखें।',
+        cntEyebrow: 'सीधा संपर्क',
+        cntTitle: 'आज ही JCB या ट्रैक्टर बुक करें',
+        cntSub: 'तुरंत मशीन चाहिए या आने वाले रोड/अर्थवर्क कॉन्ट्रैक्ट की बात करनी है? सीधे कॉल करें या व्हाट्सएप पर जानकारी भेजें।',
+        cntCallLabel: 'कभी भी कॉल करें',
+        cntWaLabel: 'व्हाट्सएप बुकिंग',
+        cntAreaLabel: 'सर्विस एरिया',
+        cntAreaVal: 'कच्छ और आसपास की प्रोजेक्ट साइट्स, गुजरात',
+        formTitle: 'त्वरित व्हाट्सएप पूछताछ',
+        formSub: 'अपनी जरूरत भरें और तुरंत रेट जानने के लिए सीधे व्हाट्सएप पर भेजें।',
+        lblName: 'आपका नाम',
+        lblPhone: 'मोबाइल नंबर',
+        lblMachine: 'कौन सी मशीन चाहिए',
+        lblContract: 'काम का प्रकार',
+        lblLocation: 'साइट की लोकेशन',
+        lblDetails: 'काम की जानकारी (वैकल्पिक)',
+        phName: 'अपना नाम लिखें',
+        phPhone: '10 अंकों का मोबाइल नंबर',
+        phLocation: 'गांव / शहर / हाईवे साइट का नाम',
+        phDetails: 'कितने दिन का काम है, कितनी मशीनें चाहिए, आदि लिखें...',
+        optM1: 'JCB मशीन',
+        optM2: 'ट्रैक्टर और ट्रॉली',
+        optM3: 'JCB और ट्रैक्टर दोनों',
+        optC1: 'रोड निर्माण कॉन्ट्रैक्ट',
+        optC2: 'मासिक साइट कॉन्ट्रैक्ट',
+        optC3: 'घंटे / रोज़ाना काम',
+        optC4: 'जमीन लेवलिंग / खुदाई',
+        optC5: 'खेत / कृषि कार्य',
+        formSubmit: 'व्हाट्सएप पर पूछताछ भेजें',
+        footerTitle: '<strong>यक्ष बौतेरा JCB एंड ट्रैक्टर वर्क्स</strong> — रोड, अर्थमूविंग और हेवी मशीनरी कॉन्ट्रैक्ट्स',
+        footerCall: 'कॉल / व्हाट्सएप:',
+        footerCopy: 'सर्वाधिकार सुरक्षित।',
+        mobCall: 'कॉल करें',
+        mobWa: 'व्हाट्सएप'
+      },
+      gu: {
+        brandTitle: 'યક્ષ બૌતેરા <span>JCB</span>',
+        brandSub: 'JCB અને ટ્રેક્ટર કોન્ટ્રાક્ટ વર્ક્સ',
+        navAbout: 'અમારા વિશે',
+        navServices: 'સેવાઓ',
+        navContracts: 'કોન્ટ્રાક્ટ પ્લાન',
+        navGallery: 'ફોટો ગેલેરી',
+        navContact: 'સંપર્ક કરો',
+        heroTag: 'હેવી મશીનરી અને સાઈટ કોન્ટ્રાક્ટિંગ',
+        heroTitle: '<span>રોડ વર્ક</span>, ખોદકામ અને ટ્રેક્ટર કોન્ટ્રાક્ટ માટે વિશ્વાસપાત્ર સેવા',
+        heroDesc: 'યક્ષ બૌતેરા JCB અને ટ્રેક્ટર વર્ક્સ રોડ બનાવવા, માટી પુરાણ, જમીન લેવલિંગ, કોમર્શિયલ અને ખેતીના કોન્ટ્રાક્ટ માટે સારી કન્ડિશનના JCB મશીન, ટ્રેક્ટર અને અનુભવી ઓપરેટર પૂરા પાડે છે.',
+        heroCall: 'કોલ કરો: 9909727573',
+        heroWa: 'વોટ્સએપ કરો',
+        heroQuote: 'કોન્ટ્રાક્ટ ભાવ જાણો',
+        stat1Num: '24/7',
+        stat1Label: 'સાઈટ પર ઉપલબ્ધ',
+        stat2Num: '100%',
+        stat2Label: 'અનુભવી ઓપરેટર',
+        stat3Num: 'સરળ પ્લાન',
+        stat3Label: 'કલાક અને માસિક કોન્ટ્રાક્ટ',
+        aboutEyebrow: 'યક્ષ બૌતેરા JCB વિશે',
+        aboutTitle: 'મજબૂત મશીનરી, સમયસર કામ પૂરું કરવાની ખાતરી',
+        aboutP1: 'હાઈવે કે ગામના રોડનો પ્રોજેક્ટ હોય, ઈન્ડસ્ટ્રીયલ પ્લોટ સાફ કરવાનો હોય, ઊંડા પાયા ખોદવાના હોય કે માટી-મોરમની હેરફેર — ભરોસાપાત્ર મશીનરીથી કામ વગર કોઈ અટકે ઝડપથી પૂરું થાય છે.',
+        aboutP2: '<strong>યક્ષ બૌતેરા JCB અને ટ્રેક્ટર વર્ક્સ</strong> ખાતે અમે ટૂંકા અને લાંબા ગાળાના કોન્ટ્રાક્ટ પર તૈયાર JCB અને ટ્રેક્ટર-ટ્રોલી પૂરા પાડીએ છીએ, જેથી તમારું કામ ક્યારેય અટકે નહીં.',
+        chk1: 'રોડ અને હાઈવે અર્થવર્ક',
+        chk2: 'અનુભવી મશીન ઓપરેટર',
+        chk3: 'સારી કન્ડિશનના મશીનો',
+        chk4: 'વ્યાજબી કોન્ટ્રાક્ટ ભાવ',
+        chk5: 'સાઈટ પર ઝડપી સર્વિસ',
+        chk6: 'કોમર્શિયલ અને ખેતીના કામ',
+        aboutBtn: 'તમારી સાઈટ માટે મશીન બુક કરો',
+        servEyebrow: 'અમારી સેવાઓ',
+        servTitle: 'JCB અને ટ્રેક્ટર કોન્ટ્રાક્ટ સેવાઓ',
+        servSub: 'રોડ બનાવવાથી લઈને ખેતર લેવલિંગ અને મટીરિયલ હેરફેર સુધી, અર્થમૂવિંગનું દરેક કામ જવાબદારીપૂર્વક કરવામાં આવે છે.',
+        s1Badge: 'રોડ વર્ક',
+        s1Title: 'રોડ કન્સ્ટ્રક્શન અને ગ્રેડિંગ',
+        s1Desc: 'પ્રાઈવેટ અને સરકારી રોડ કોન્ટ્રાક્ટ માટે કટિંગ, માટી-મોરમ પાથરવાનું અને એપ્રોચ રોડ તૈયાર કરવાનું કામ.',
+        s2Badge: 'ખોદકામ',
+        s2Title: 'ખોદકામ અને પાયા (ફાઉન્ડેશન) વર્ક',
+        s2Desc: 'બિલ્ડિંગ, કમ્પાઉન્ડ વોલ, ઈન્ડસ્ટ્રીયલ શેડ અને પાણીના ટાંકા માટે ચોકસાઈપૂર્વક ઊંડું ખોદકામ.',
+        s3Badge: 'ટ્રેક્ટર વર્ક',
+        s3Title: 'ટ્રેક્ટર ટ્રોલી અને મટીરિયલ હેરફેર',
+        s3Desc: 'માટી, રેતી, કપચી, પથ્થર, ઈંટો અને બાંધકામના કાટમાળની ઝડપી લોડિંગ અને હેરફેર.',
+        s4Badge: 'સાઈટ સફાઈ',
+        s4Title: 'જમીન લેવલિંગ અને પ્લોટ સફાઈ',
+        s4Desc: 'રહેણાંક પ્લોટ, ફેક્ટરીની જમીન અને સોલર સાઈટ પરથી બાવળ-કાટમાળ હટાવી જમીન સમતલ કરવી.',
+        s5Badge: 'પાઈપલાઈન',
+        s5Title: 'પાઈપલાઈન અને ગટર લાઈન ખોદકામ',
+        s5Desc: 'પાણીની પાઈપલાઈન, ડ્રેનેજ લાઈન, અંડરગ્રાઉન્ડ કેબલ અને નાળા માટે વ્યવસ્થિત ચરી ખોદવી અને પૂરવી.',
+        s6Badge: 'ખેતી કોન્ટ્રાક્ટ',
+        s6Title: 'ખેતર પાળા અને ખેતીના કામ',
+        s6Desc: 'ખેતર લેવલિંગ, ખેત તલાવડીનું ખોદકામ, શેઢા-પાળા બનાવવા અને ખેતીની જમીન માટે ટ્રેક્ટરના કામ.',
+        servEnquire: 'વોટ્સએપ પર પૂછપરછ કરો →',
+        conEyebrow: 'કોન્ટ્રાક્ટ વિકલ્પો',
+        conTitle: 'દરેક પ્રોજેક્ટ માટે સરળ ભાડાના પ્લાન',
+        conSub: 'તમારા કામ અને સમય મુજબ કોન્ટ્રાક્ટ પસંદ કરો — ડીઝલ સાથે કે ડીઝલ વગર બંને વિકલ્પો વાતચીત પર ઉપલબ્ધ છે.',
+        c1Tag: 'શોર્ટ-ટર્મ',
+        c1Title: 'કલાક અને રોજિંદા શિફ્ટ',
+        c1Desc: 'પ્લોટ સફાઈ, ખાળકૂવા કે પાયાનું ખોદકામ, મટીરિયલ લોડિંગ અને નાના સાઈટ કામ માટે શ્રેષ્ઠ.',
+        c1b1: '• તમારી સાઈટ પર ઝડપી ડિસ્પેચ',
+        c1b2: '• અનુભવી ઓપરેટર સાથે',
+        c1b3: '• કલાક કે દિવસ મુજબ પારદર્શક બિલ',
+        c1Btn: 'ભાવ માટે કોલ કરો',
+        c2Tag: 'સૌથી લોકપ્રિય',
+        c2Title: 'માસિક સાઈટ કોન્ટ્રાક્ટ',
+        c2Desc: 'રોડ કોન્ટ્રાક્ટર, બિલ્ડર, ઈન્ડસ્ટ્રીયલ પ્લાન્ટ અને મોટી કંપનીઓ માટે સતત ચાલતી મશીનરી.',
+        c2b1: '• ડેડિકેટેડ JCB અને ટ્રેક્ટર યુનિટ',
+        c2b2: '• સમયસર મેન્ટેનન્સ અને બેકઅપ સપોર્ટ',
+        c2b3: '• લાંબા ગાળાના કોન્ટ્રાક્ટમાં વ્યાજબી ભાવ',
+        c2Btn: 'કોન્ટ્રાક્ટ ક્વોટ મંગાવો',
+        c3Tag: 'ફુલ પ્રોજેક્ટ',
+        c3Title: 'સંપૂર્ણ પ્રોજેક્ટ કોન્ટ્રાક્ટ',
+        c3Desc: 'આખો રોડ, તળાવનું ખોદકામ કે મોટું માટી પુરાણ કામ? અમે સંપૂર્ણ પ્રોજેક્ટ કોન્ટ્રાક્ટ પણ રાખીએ છીએ.',
+        c3b1: '• શરૂઆતથી અંત સુધી સાઈટનું કામ',
+        c3b2: '• JCB + ટ્રેક્ટર બંનેની પૂરી ટીમ',
+        c3b3: '• સમયસર કામ પૂરું કરવાની જવાબદારી',
+        c3Btn: 'વોટ્સએપ પર વાત કરો',
+        galEyebrow: 'લાઈવ સાઈટ ફોટો',
+        galTitle: 'અમારા મશીનો અને કામની ગેલેરી',
+        galSub: 'રોડ કામ, ખોદકામ અને ટ્રેક્ટર હેરફેરના અસલ સાઈટ ફોટો. મોટા જોવા માટે કોઈપણ ફોટો પર ટચ કરો.',
+        galView: 'જુઓ',
+        galNote: 'ટિપ: વેબસાઈટના કોઈપણ ફોટો પર ક્લિક કરીને બધા 16 ફોટો ફુલ સ્ક્રીનમાં જોઈ શકાય છે.',
+        cntEyebrow: 'સીધો સંપર્ક',
+        cntTitle: 'આજે જ JCB કે ટ્રેક્ટર બુક કરો',
+        cntSub: 'તાત્કાલિક મશીન જોઈએ છે કે આવનાર રોડ/અર્થવર્ક કોન્ટ્રાક્ટની વાત કરવી છે? સીધો કોલ કરો અથવા વોટ્સએપ પર વિગત મોકલો.',
+        cntCallLabel: 'ગમે ત્યારે કોલ કરો',
+        cntWaLabel: 'વોટ્સએપ બુકિંગ',
+        cntAreaLabel: 'સર્વિસ વિસ્તાર',
+        cntAreaVal: 'કચ્છ અને આસપાસની પ્રોજેક્ટ સાઈટ્સ, ગુજરાત',
+        formTitle: 'ઝડપી વોટ્સએપ પૂછપરછ',
+        formSub: 'તમારી જરૂરિયાત ભરો અને ઝડપી ભાવ જાણવા માટે સીધું અમારા વોટ્સએપ પર મોકલો.',
+        lblName: 'તમારું નામ',
+        lblPhone: 'મોબાઈલ નંબર',
+        lblMachine: 'કયું મશીન જોઈએ છે',
+        lblContract: 'કામનો પ્રકાર',
+        lblLocation: 'સાઈટનું સ્થળ',
+        lblDetails: 'કામની વિગત (વૈકલ્પિક)',
+        phName: 'તમારું નામ લખો',
+        phPhone: '10 અંકનો મોબાઈલ નંબર',
+        phLocation: 'ગામ / શહેર / હાઈવે સાઈટનું નામ',
+        phDetails: 'કેટલા દિવસનું કામ છે, કેટલા મશીન જોઈએ વગેરે લખો...',
+        optM1: 'JCB મશીન',
+        optM2: 'ટ્રેક્ટર અને ટ્રોલી',
+        optM3: 'JCB અને ટ્રેક્ટર બંને',
+        optC1: 'રોડ કન્સ્ટ્રક્શન કોન્ટ્રાક્ટ',
+        optC2: 'માસિક સાઈટ કોન્ટ્રાક્ટ',
+        optC3: 'કલાક / રોજિંદું કામ',
+        optC4: 'જમીન લેવલિંગ / ખોદકામ',
+        optC5: 'ખેતર / ખેતીનું કામ',
+        formSubmit: 'વોટ્સએપ પર પૂછપરછ મોકલો',
+        footerTitle: '<strong>યક્ષ બૌતેરા JCB અને ટ્રેક્ટર વર્ક્સ</strong> — રોડ, અર્થમૂવિંગ અને હેવી મશીનરી કોન્ટ્રાક્ટ્સ',
+        footerCall: 'કોલ / વોટ્સએપ:',
+        footerCopy: 'બધા હકો અનામત.',
+        mobCall: 'કોલ કરો',
+        mobWa: 'વોટ્સએપ'
+      }
+    };
+
+    const langButtons = document.querySelectorAll('.lang-btn');
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.body.classList.remove('lang-en', 'lang-hi', 'lang-gu');
+      document.body.classList.add('lang-' + lang);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      langButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      try {
+        localStorage.setItem('yaxJcbLang', lang);
+      } catch (e) {}
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+    });
+
+    // Load saved language if available
+    try {
+      const savedLang = localStorage.getItem('yaxJcbLang');
+      if (savedLang && translations[savedLang]) setLanguage(savedLang);
+    } catch (e) {}
+
+    // WhatsApp Form Submission
     document.getElementById('waForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
@@ -1348,6 +1863,7 @@
       window.open(`https://wa.me/919909727573?text=${msg}`, '_blank');
     });
 
+    // 16-Photo Lightbox
     const allPhotos = Array.from({ length: 16 }, (_, i) => {
       const num = String(i + 1).padStart(3, '0');
       return `photo_${num}_2x.jpg`;
